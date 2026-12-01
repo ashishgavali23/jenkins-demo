@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        APP_NAME = 'demo-app'
+        IMAGE = 'demo-app'
         DEPLOY = 'yes'
     }
     stages {
@@ -11,15 +11,15 @@ pipeline {
                 bat 'dir'
             }
         }
-        stage('Build') {
+        stage('Docker check') {
             steps {
-                bat 'echo Building %APP_NAME%, build number %BUILD_NUMBER%'
-                bat 'type version.txt'
+                bat 'docker version'
             }
         }
-        stage('Test') {
+        stage('Build image') {
             steps {
-                bat 'if not exist version.txt exit /b 1'
+                bat 'docker build -t %IMAGE%:%BUILD_NUMBER% .'
+                bat 'docker images %IMAGE%'
             }
         }
         stage('Deploy') {
@@ -27,7 +27,8 @@ pipeline {
                 environment name: 'DEPLOY', value: 'yes'
             }
             steps {
-                echo 'Deploying the app'
+                bat 'docker rm -f demo-web'
+                bat 'docker run -d --name demo-web -p 8087:80 %IMAGE%:%BUILD_NUMBER%'
             }
         }
     }
