@@ -8,18 +8,18 @@ pipeline {
         stage('Checkout') {
             steps {
                 checkout scm
-                sh 'ls'
+                bat 'dir'
             }
         }
         stage('Build') {
             steps {
-                sh 'echo "Building ${APP_NAME}, build number ${BUILD_NUMBER}"'
-                sh 'cat version.txt'
-            }  
+                bat 'echo Building %APP_NAME%, build number %BUILD_NUMBER%'
+                bat 'type version.txt'
+            }
         }
         stage('Test') {
             steps {
-                sh 'test -f version.txt'
+                bat 'if not exist version.txt exit /b 1'
             }
         }
         stage('Deploy') {
