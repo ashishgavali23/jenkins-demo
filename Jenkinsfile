@@ -1,6 +1,6 @@
 pipeline {
     agent any
-    enviroment {
+    environment {
         APP_NAME = 'demo-app'
         DEPLOY = 'yes'
     }
@@ -24,7 +24,7 @@ pipeline {
         }
         stage('Deploy') {
             when {
-                enviroment name: 'DEPLOY', value: 'yes'
+                environment name: 'DEPLOY', value: 'yes'
             }
             steps {
                 echo 'Deploying the app'
