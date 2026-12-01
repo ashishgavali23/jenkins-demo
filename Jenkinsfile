@@ -1,8 +1,9 @@
 pipeline {
     agent any
-    environment {
+        environment {
         IMAGE = 'demo-app'
         DEPLOY = 'yes'
+        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
     stages {
         stage('Checkout') {
